@@ -4,13 +4,13 @@ import { NameSpace, RequestStatus } from '../../const';
 import { fetchNearbyOffers } from '../api-actions';
 
 export type TNearByOffersSlice = {
-  nearbyOffers: TOffers;
-  nearbyOffersStatus: RequestStatus;
+  nearByOffers: TOffers;
+  nearByOffersStatus: RequestStatus;
 };
 
 const initialState: TNearByOffersSlice = {
-  nearbyOffers: [],
-  nearbyOffersStatus: 'idle',
+  nearByOffers: [],
+  nearByOffersStatus: 'idle',
 };
 
 export const NearByOffersSlice = createSlice({
@@ -20,16 +20,16 @@ export const NearByOffersSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchNearbyOffers.pending, (state) => {
-        state.nearbyOffersStatus = 'loading';
-        state.nearbyOffers = [];
+        state.nearByOffersStatus = 'loading';
+        state.nearByOffers = [];
       })
       .addCase(fetchNearbyOffers.fulfilled, (state, action) => {
-        state.nearbyOffersStatus = 'success';
-        state.nearbyOffers = action.payload;
+        state.nearByOffersStatus = 'success';
+        state.nearByOffers = action.payload;
       })
       .addCase(fetchNearbyOffers.rejected, (state) => {
-        state.nearbyOffersStatus = 'error';
-        state.nearbyOffers = [];
+        state.nearByOffersStatus = 'error';
+        state.nearByOffers = [];
       });
   }
 });

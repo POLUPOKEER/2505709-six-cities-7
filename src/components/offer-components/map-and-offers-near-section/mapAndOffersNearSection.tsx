@@ -4,14 +4,14 @@ import OffersNear from './offer-near-section';
 import Map from '../../map';
 import { TOfferDetails } from '../../../types/offerDetails';
 import { TOffer } from '../../../types/offers';
-import { getnearbyOffers, getnearbyOffersStatus } from '../../../store/near-by-offers/near-by-offers-selectors';
+import { getNearByOffers, getNearByOffersStatus } from '../../../store/near-by-offers/near-by-offers-selectors';
 
 type MapAndOffersNearSectionProps = {
   currentOffer: TOfferDetails;
 };
 export default function MapAndOffersNearSection({ currentOffer }: MapAndOffersNearSectionProps) {
-  const nearbyOffers = useAppSelector(getnearbyOffers);
-  const nearbyOffersStatus = useAppSelector(getnearbyOffersStatus);
+  const nearbyOffers = useAppSelector(getNearByOffers);
+  const nearbyOffersStatus = useAppSelector(getNearByOffersStatus);
   const offersForMap = [currentOffer as TOffer, ...nearbyOffers];
 
   if (nearbyOffersStatus === 'idle' || nearbyOffersStatus === 'loading') {
