@@ -29,6 +29,7 @@ export const OfferDetailsSlice = createSlice({
       .addCase(fetchOfferDetails.fulfilled, (state, action) => {
         state.offerDetailsStatus = 'success';
         state.offerDetails = action.payload;
+        state.offerDetailsId = action.meta.arg;
       })
       .addCase(fetchOfferDetails.rejected, (state) => {
         state.offerDetailsStatus = 'error';

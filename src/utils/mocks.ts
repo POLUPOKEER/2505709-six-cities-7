@@ -2,6 +2,7 @@ import { TComments } from '../types/comments';
 import { TOffers } from '../types/offers';
 import { TOfferDetails } from '../types/offerDetails';
 import { random } from 'faker';
+
 export const getMockComments = (count = 3): TComments => {
   const result: TComments = [];
   for (let i = 0; i <= count; i++) {
@@ -22,7 +23,7 @@ export const getMockComments = (count = 3): TComments => {
 
 export const getMockOffers = (count = 3): TOffers => {
   const result: TOffers = [];
-  for (let i = 0; i <= count; i++) {
+  for (let i = 0; i < count; i++) {
     result.push({
       id: random.word(),
       title: random.word(),
