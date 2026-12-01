@@ -2,6 +2,14 @@ import { TComments } from '../types/comments';
 import { TOffers } from '../types/offers';
 import { TOfferDetails } from '../types/offerDetails';
 import { random } from 'faker';
+import { Action, ThunkDispatch } from '@reduxjs/toolkit';
+import { TState } from '../store';
+import { createAPI } from '../services/api';
+
+
+export type AppThunkDispatch = ThunkDispatch<TState, ReturnType<typeof createAPI>, Action>;
+
+export const extractActionsTypes = (actions: Action<string>[]) => actions.map(({ type }) => type);
 
 export const getMockComments = (count = 3): TComments => {
   const result: TComments = [];
