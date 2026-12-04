@@ -14,7 +14,7 @@ vi.mock('../../store/store-hooks', () => ({
   useAppSelector: vi.fn(),
 }));
 
-vi.mock('../offer-card', () => ({
+vi.mock('../offer-card/offer-card', () => ({
   default: ({
     offerData,
     variant,
@@ -36,7 +36,11 @@ describe('Component: FavoritesMainSection', () => {
 
   it('should group favorite offers by city without duplicate cities', () => {
 
-    const favoriteOffers = getMockOffers(2);
+    const favoriteOffers = getMockOffers(3).map((offer, index) => ({
+      ...offer,
+      id: `favorite-${index + 1}`,
+      city: { ...offer.city, name: index === 1 ? 'Paris' : 'Amsterdam' },
+    }));
 
     vi.mocked(useAppSelector).mockReturnValue(favoriteOffers);
 
@@ -57,14 +61,15 @@ describe('Component: FavoritesMainSection', () => {
     const amsterdamGroup = within(groups[0]);
     const parisGroup = within(groups[1]);
 
-    expect(
-      amsterdamGroup.getByRole('link', { name: favoriteOffers[0].city.name })
-    ).toBeInTheDocument();
-    expect(amsterdamGroup.getAllByTestId('offer-card')).toHaveLength(1);
+    expect(amsterdamGroup.getByRole('link', { name: 'Amsterdam' })).toBeInTheDocument();
+    const amsterdamCards = amsterdamGroup.getAllByTestId('offer-card');
+    expect(amsterdamCards.map((card) => card.textContent)).toEqual([
+      favoriteOffers[0].id,
+      favoriteOffers[2].id,
+    ]);
 
-    expect(
-      parisGroup.getByRole('link', { name: favoriteOffers[1].city.name })
-    ).toBeInTheDocument();
+    expect(parisGroup.getByRole('link', { name: 'Paris' })).toBeInTheDocument();
+    expect(parisGroup.getByTestId('offer-card')).toHaveTextContent(favoriteOffers[1].id);
 
     screen.getAllByTestId('offer-card').forEach((card) => {
       expect(card).toHaveAttribute('data-variant', 'favorites');

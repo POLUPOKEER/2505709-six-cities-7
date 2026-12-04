@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getMockOffers } from '../../../utils/mocks';
 import OffersNear from './offers-near-section';
 
-vi.mock('../../offer-card', () => ({
+vi.mock('../../offer-card/offer-card', () => ({
   default: ({ offerData }: { offerData: { id: string } }) => (
     <div data-testid="offer-card">{offerData.id}</div>
   ),
@@ -15,7 +15,10 @@ describe('Component: OffersNear', () => {
   });
 
   it('should render heading and nearby offer cards', () => {
-    const nearbyOffers = getMockOffers();
+    const nearbyOffers = getMockOffers().map((offer, index) => ({
+      ...offer,
+      id: `nearby-${index + 1}`,
+    }));
 
     render(<OffersNear nearbyOffers={nearbyOffers} />);
 

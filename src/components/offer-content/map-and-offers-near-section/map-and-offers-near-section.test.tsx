@@ -21,11 +21,11 @@ vi.mock('../../spinner/spinner', () => ({
   default: () => <div data-testid="spinner" />,
 }));
 
-vi.mock('../../map', () => ({
+vi.mock('../../map/map', () => ({
   default: vi.fn(() => <div data-testid="map" />),
 }));
 
-vi.mock('./offer-near-section', () => ({
+vi.mock('./offers-near-section', () => ({
   default: vi.fn(() => <div data-testid="offers-near" />),
 }));
 
@@ -52,40 +52,29 @@ describe('Component: MapAndOffersNearSection', () => {
     }
   );
 
-  it('should render error message when request fails', () => {
+  it('should render nothing when the request fails even with nearby offers in state', () => {
+    const nearbyOffers = getMockOffers(1);
     vi.mocked(useAppSelector).mockImplementation((selector) =>
-      selector === getNearByOffers ? [] : 'error'
+      selector === getNearByOffers ? nearbyOffers : 'error'
     );
 
-    render(
+    const { container } = render(
       <MapAndOffersNearSection currentOffer={getMockOfferDetails()} />
     );
 
-    expect(
-      screen.getByText(
-        'Failed to load nearby offers. Please try again later.'
-      )
-    ).toBeInTheDocument();
-
-    expect(screen.queryByTestId('map')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('offers-near')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
-  it('should render empty message when there are no nearby offers', () => {
+  it('should render nothing when the successful request returns no nearby offers', () => {
     vi.mocked(useAppSelector).mockImplementation((selector) =>
       selector === getNearByOffers ? [] : 'success'
     );
 
-    render(
+    const { container } = render(
       <MapAndOffersNearSection currentOffer={getMockOfferDetails()} />
     );
 
-    expect(
-      screen.getByText('No nearby offers available.')
-    ).toBeInTheDocument();
-
-    expect(screen.queryByTestId('map')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('offers-near')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('should render map and nearby offers with correct data', () => {

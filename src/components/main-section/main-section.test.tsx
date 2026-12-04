@@ -4,15 +4,15 @@ import { SortType } from '../../const';
 import { getMockOffers } from '../../utils/mocks';
 import MainSection from './main-section';
 
-vi.mock('../offers-list', () => ({
+vi.mock('../offers-list/offers-list', () => ({
   default: () => <div data-testid="offers-list" />,
 }));
 
-vi.mock('../places-sorting-form', () => ({
+vi.mock('../places-sorting-form/places-sorting-form', () => ({
   default: () => <div data-testid="places-sorting-form" />,
 }));
 
-vi.mock('../map', () => ({
+vi.mock('../map/map', () => ({
   default: () => <div data-testid="map" />,
 }));
 

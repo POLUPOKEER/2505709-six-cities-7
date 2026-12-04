@@ -2,6 +2,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useAppSelector } from '../../../store/store-hooks';
 import { getComments } from '../../../store/comments/comments-selectors';
+import { getMockComments } from '../../../utils/mocks';
 import Comments from './comments';
 vi.mock('../../../store/store-hooks', () => ({
   useAppSelector: vi.fn(),
@@ -32,30 +33,25 @@ describe('Component: Comments', () => {
     }
   );
 
-  it('should render error message when loading fails', () => {
+  it('should render nothing when the request fails even with comments in state', () => {
+    const comments = getMockComments(1);
     vi.mocked(useAppSelector).mockImplementation((selector) =>
-      selector === getComments ? [] : 'error'
+      selector === getComments ? comments : 'error'
     );
 
-    render(<Comments />);
+    const { container } = render(<Comments />);
 
-    expect(
-      screen.getByText('Failed to load comments. Please try again later.')
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
-  it('should render empty message when there are no comments', () => {
+  it('should render nothing when the successful request returns no comments', () => {
     vi.mocked(useAppSelector).mockImplementation((selector) =>
       selector === getComments ? [] : 'success'
     );
 
-    render(<Comments />);
+    const { container } = render(<Comments />);
 
-    expect(
-      screen.getByText('Комментариев пока нет')
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('should render comments, their count and Pro status', () => {
