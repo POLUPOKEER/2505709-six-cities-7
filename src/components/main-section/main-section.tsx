@@ -1,8 +1,8 @@
 import { SortType } from '../../const';
 import { TOffers } from '../../types/offers';
-import OffersList from '../offers-list';
-import PlacesSortingForm from '../places-sorting-form';
-import Map from '../map';
+import OffersList from '../offers-list/offers-list';
+import PlacesSortingForm from '../places-sorting-form/places-sorting-form';
+import Map from '../map/map';
 import { useCallback, useState } from 'react';
 
 type MainSectionProps = {

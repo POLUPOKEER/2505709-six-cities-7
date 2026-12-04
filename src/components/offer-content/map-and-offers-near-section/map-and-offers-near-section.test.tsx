@@ -9,7 +9,7 @@ import {
   getMockOfferDetails,
   getMockOffers,
 } from '../../../utils/mocks';
-import Map from '../../map';
+import Map from '../../map/map';
 import OffersNear from './offers-near-section';
 import MapAndOffersNearSection from './map-and-offers-near-section';
 

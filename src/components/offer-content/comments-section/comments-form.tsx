@@ -4,7 +4,8 @@ import { useAppDispatch, useAppSelector } from '../../../store/store-hooks';
 import { sendComment } from '../../../store/api-actions';
 import { getOfferDetailsId } from '../../../store/offer-details/offer-details.selectors';
 
-
+const MIN_COMMENT_LENGTH = 50;
+const MAX_COMMENT_LENGTH = 300;
 function CommentsForm() {
 
   const offerId = useAppSelector(getOfferDetailsId);
@@ -50,8 +51,8 @@ function CommentsForm() {
     { value: 1, title: 'terribly' },
   ];
   const isFormValid =
-    formData.comment.length >= 50 &&
-    formData.comment.length <= 300 &&
+    formData.comment.length >= MIN_COMMENT_LENGTH &&
+    formData.comment.length <= MAX_COMMENT_LENGTH &&
     formData.rating >= 1 &&
     formData.rating <= 5;
 
@@ -113,7 +114,7 @@ function CommentsForm() {
           To submit review please make sure to set{' '}
           <span className="reviews__star">rating</span> and describe your stay
           with at least{' '}
-          <b className="reviews__text-amount">50 characters</b>.
+          <b className="reviews__text-amount">{MIN_COMMENT_LENGTH} characters</b>.
         </p>
 
         <button

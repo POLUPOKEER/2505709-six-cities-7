@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAppSelector } from '../../store/store-hooks';
 import { getFavoriteOffers } from '../../store/favorite-offers/favorite-offers-selectors';
-import OfferCard from '../offer-card';
+import OfferCard from '../offer-card/offer-card';
 
 export default function FavoritesMainSection() {
 

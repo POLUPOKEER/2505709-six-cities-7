@@ -1,5 +1,5 @@
 import { TOffers } from '../../../types/offers';
-import OfferCard from '../../offer-card';
+import OfferCard from '../../offer-card/offer-card';
 
 type OffersNearProps = {
   nearbyOffers: TOffers;

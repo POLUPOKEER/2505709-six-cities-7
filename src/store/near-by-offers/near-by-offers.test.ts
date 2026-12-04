@@ -1,7 +1,7 @@
 import { RequestStatus } from '../../const';
 import { getMockOffers } from '../../utils/mocks';
 import { fetchNearbyOffers } from '../api-actions';
-import { NearByOffersSlice } from './near-by-offers-slice';
+import { NearByOffersSlice } from './near-by-offers';
 
 describe('near by offers slice', () => {
   it('should return initial state with empty action', () => {

@@ -7,7 +7,7 @@ import { fetchComments, fetchNearbyOffers, fetchOfferDetails } from '../../store
 import Spinner from '../spinner/spinner';
 import { Navigate } from 'react-router-dom';
 import { ROUTES } from '../../routes';
-import Header from '../header';
+import Header from '../header/header';
 import CommentsSection from './comments-section/comments-section';
 import MapAndOffersNearSection from './map-and-offers-near-section/map-and-offers-near-section';
 

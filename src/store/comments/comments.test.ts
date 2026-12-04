@@ -2,7 +2,7 @@ import { RequestStatus } from '../../const';
 import { TComment } from '../../types/comments';
 import { getMockComments } from '../../utils/mocks';
 import { fetchComments, sendComment } from '../api-actions';
-import { CommentsSlice, } from './comments-slice';
+import { CommentsSlice, } from './comments';
 
 describe('comments slice', () => {
   it('should return initial state with empty action', () => {

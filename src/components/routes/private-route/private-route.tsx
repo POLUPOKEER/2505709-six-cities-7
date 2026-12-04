@@ -1,8 +1,8 @@
 import { Navigate } from 'react-router-dom';
-import { useAppSelector } from '../../store/store-hooks';
-import { AuthorizationStatus } from '../../const';
-import { getAuthorizationStatus } from '../../store/user-process/user-process-selectors';
-import { ROUTES } from '../../routes';
+import { useAppSelector } from '../../../store/store-hooks';
+import { AuthorizationStatus } from '../../../const';
+import { getAuthorizationStatus } from '../../../store/user-process/user-process-selectors';
+import { ROUTES } from '../../../routes';
 
 type PrivateRouteProps = {
   children: JSX.Element;

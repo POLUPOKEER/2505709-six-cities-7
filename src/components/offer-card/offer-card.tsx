@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { TOffer } from '../types/offers';
-import { useFavorite } from '../hooks/use-favorite/use-favorite';
+import { TOffer } from '../../types/offers';
+import { useFavorite } from '../../hooks/use-favorite/use-favorite';
 import React from 'react';
 
 type OfferDataProps = {

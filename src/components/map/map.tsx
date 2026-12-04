@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import leaflet, { Map as LeafletMap, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { matchPath, useLocation } from 'react-router-dom';
-import { TOffers } from '../types/offers';
+import { TOffers } from '../../types/offers';
 
 type MapProps = {
   offersData: TOffers;

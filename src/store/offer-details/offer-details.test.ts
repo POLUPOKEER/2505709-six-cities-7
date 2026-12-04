@@ -1,7 +1,7 @@
 import { RequestStatus } from '../../const';
 import { getMockOfferDetails } from '../../utils/mocks';
 import { fetchOfferDetails } from '../api-actions';
-import { OfferDetailsSlice } from './offer-details-slice';
+import { OfferDetailsSlice } from './offer-details';
 
 describe('offer details slice', () => {
   it('should return initial state with empty action', () => {

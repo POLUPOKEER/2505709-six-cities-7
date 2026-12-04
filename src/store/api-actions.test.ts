@@ -20,7 +20,7 @@ import {
   clearErrorAction,
 } from './api-actions';
 import { saveToken, dropToken } from '../services/token';
-import { setError } from './app-error/app-error-slice';
+import { setError } from './app-error/app-error';
 import { TIMEOUT_SHOW_ERROR } from '../const';
 
 vi.mock('../services/process-error-handle', () => ({

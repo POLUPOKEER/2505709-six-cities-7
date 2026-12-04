@@ -1,7 +1,7 @@
 import { useAppSelector } from '../../../store/store-hooks';
 import Spinner from '../../spinner/spinner';
 import OffersNear from './offers-near-section';
-import Map from '../../map';
+import Map from '../../map/map';
 import { TOfferDetails } from '../../../types/offerDetails';
 import { TOffer } from '../../../types/offers';
 import { getNearByOffers, getNearByOffersStatus } from '../../../store/near-by-offers/near-by-offers-selectors';

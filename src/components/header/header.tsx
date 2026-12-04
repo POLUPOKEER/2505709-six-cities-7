@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ROUTES } from '../routes';
-import { useAppDispatch, useAppSelector } from '../store/store-hooks';
-import { AuthorizationStatus } from '../const';
-import { logoutAction } from '../store/api-actions';
-import { getAuthorizationStatus, getUserEmail } from '../store/user-process/user-process-selectors';
-import { getFavoriteOffers } from '../store/favorite-offers/favorite-offers-selectors';
+import { ROUTES } from '../../routes';
+import { useAppDispatch, useAppSelector } from '../../store/store-hooks';
+import { AuthorizationStatus } from '../../const';
+import { logoutAction } from '../../store/api-actions';
+import { getAuthorizationStatus, getUserEmail } from '../../store/user-process/user-process-selectors';
+import { getFavoriteOffers } from '../../store/favorite-offers/favorite-offers-selectors';
 
 
 function Header(): JSX.Element {

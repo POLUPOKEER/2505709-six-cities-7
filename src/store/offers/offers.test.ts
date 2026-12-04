@@ -1,7 +1,7 @@
 import { RequestStatus, DEFAULT_CITY } from '../../const';
 import { getMockOffers } from '../../utils/mocks';
 import { fetchOffers, logoutAction } from '../api-actions';
-import { OffersSlice, changeCity } from './offers-slice';
+import { OffersSlice, changeCity } from './offers';
 
 describe('offers slice', () => {
   it('should return initial state with empty action', () => {

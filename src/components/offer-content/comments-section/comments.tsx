@@ -13,14 +13,9 @@ function Comments() {
     return <Spinner />;
   }
 
-  if (commentsStatus === 'error') {
-    return <p>Failed to load comments. Please try again later.</p>;
+  if (commentsStatus === 'error' || comments.length === 0) {
+    return null;
   }
-
-  if (comments.length === 0) {
-    return <p>Комментариев пока нет</p>;
-  }
-
   return (
     <>
       <h2 className="reviews__title">Reviews &middot; <span className="reviews__amount">{comments.length}</span></h2>

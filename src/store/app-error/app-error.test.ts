@@ -1,4 +1,4 @@
-import { AppErrorSlice, setError } from './app-error-slice';
+import { AppErrorSlice, setError } from './app-error';
 
 describe('app error slice', () => {
   it('should return initial state with empty action', () => {

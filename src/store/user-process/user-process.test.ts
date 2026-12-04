@@ -1,6 +1,6 @@
 import { AuthorizationStatus, RequestStatus } from '../../const';
 import { checkAuthAction, loginAction, logoutAction } from '../api-actions';
-import { UserProcessSlice } from './user-process-slice';
+import { UserProcessSlice } from './user-process';
 
 describe('user process slice', () => {
   it('should return initial state with empty action', () => {
