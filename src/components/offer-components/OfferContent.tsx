@@ -9,7 +9,7 @@ import { Navigate } from 'react-router-dom';
 import { ROUTES } from '../../routes';
 import Header from '../header';
 import CommentsSection from './comments-section/comments-section';
-import MapAndOffersNearSection from './map-and-offers-near-section/mapAndOffersNearSection';
+import MapAndOffersNearSection from './map-and-offers-near-section/map-and-offers-near-section';
 
 type OfferContentProps = {
   id: string;

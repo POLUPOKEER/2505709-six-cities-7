@@ -1,6 +1,6 @@
 import { useAppSelector } from '../../../store/store-hooks';
 import Spinner from '../../spinner/spinner';
-import OffersNear from './offer-near-section';
+import OffersNear from './offers-near-section';
 import Map from '../../map';
 import { TOfferDetails } from '../../../types/offerDetails';
 import { TOffer } from '../../../types/offers';
@@ -18,13 +18,10 @@ export default function MapAndOffersNearSection({ currentOffer }: MapAndOffersNe
     return <Spinner />;
   }
 
-  if (nearbyOffersStatus === 'error') {
-    return <p>Failed to load nearby offers. Please try again later.</p>;
+  if (nearbyOffersStatus === 'error' || nearbyOffers.length === 0) {
+    return null;
   }
 
-  if (nearbyOffers.length === 0) {
-    return <p>No nearby offers available.</p>;
-  }
   return (
     <div className='container'>
       <Map offersData={offersForMap} activeOfferId={currentOffer.id} />

@@ -13,7 +13,7 @@ export const extractActionsTypes = (actions: Action<string>[]) => actions.map(({
 
 export const getMockComments = (count = 3): TComments => {
   const result: TComments = [];
-  for (let i = 0; i <= count; i++) {
+  for (let i = 0; i < count; i++) {
     result.push({
       id: random.word(),
       date: random.word(),
